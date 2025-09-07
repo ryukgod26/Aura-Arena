@@ -1,0 +1,70 @@
+extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+var last_direction = Vector2.RIGHT
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	#if not is_on_floor():
+		#velocity += get_gravity() * delta
+#
+	## Handle jump.
+	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		#velocity.y = JUMP_VELOCITY
+	var direction := Vector2(
+		Input.get_axis("move_left", "move_right"),
+		Input.get_axis("move_up", "move_down")
+	).normalized()
+
+	velocity = direction * SPEED
+
+	# Update animation based on movement
+	if direction != Vector2.ZERO:
+		last_direction = direction
+		if abs(direction.x) > abs(direction.y):
+			animated_sprite.play("Run_right" if direction.x > 0 else "Run_left")
+		else:
+			animated_sprite.play("Run_down" if direction.y > 0 else "Run_up")
+	else:
+		# Play idle animation based on last movement direction
+		if abs(last_direction.x) > abs(last_direction.y):
+			animated_sprite.play("Idle_right" if last_direction.x > 0 else "Idle_left")
+		else:
+			animated_sprite.play("Idle_down" if last_direction.y > 0 else "Idle_up")
+
+	move_and_slide()
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	#var directionx := Input.get_axis("move_left", "move_right")
+	#var directiony := Input.get_axis("move_up","move_down")
+		#
+		#
+		#
+		#
+	#if directionx or directiony:
+		#if directionx && !directiony:
+			#velocity.x = directionx * SPEED
+			#print(velocity.x)
+			#if directionx > 0:
+				#animated_sprite.play("Run_right")
+			#elif directionx < 0:
+				#animated_sprite.play("Run_left")
+		#if ! directionx && directiony:
+			#velocity.y = directiony * SPEED
+			#if directiony < 0:
+				#animated_sprite.play("Run_up")
+			#elif directiony > 0:
+				#animated_sprite.play("Run_down")
+		#if ! directiony && ! directionx:
+			#velocity.y = move_toward(velocity.y,0,SPEED)
+			#velocity.x = move_toward(velocity.x, 0, SPEED)
+			#animated_sprite.play("Idle_right")
+
+	
+		
+
+	move_and_slide()
