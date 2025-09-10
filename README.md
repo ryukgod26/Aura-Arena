@@ -51,28 +51,35 @@
 
 
 <!-- ABOUT -->
-## About The Project
-<br />
 
-[![Product Screenshot][product-screenshot]](https://waka.hackclub.com)
+## About Aura Arena
 
-This tool can successfully measure time spent building your games or apps in Godot.
-<br />
-Here's why:
-* It differentiates between switching a scene and script
-* It counts key presses as coding and mouse clicks as building scene
-* Changing scene structure results in a heartbeat sent
-* It correctly detects OS, machine name, language, editor, files
-* It can detect your cursor line and position
-* Time is split between: Building, Coding, Testing
-* In the future it will also detect testing your projects
+Aura Arena is a top-down 2D action game built with the Godot Engine. You play as a character fighting off waves of zombies in an arena. The game features:
 
-It works on both Linux and Windows, it wasn't tested on macOS yet
-<br />
-You can also see your time spent in the editor itself:
-[![Time in editor][time-screenshot]]
+- **Player Movement:** Move your character using the arrow keys or WASD. The player can move in four directions and has animated sprites for running and idle states.
+- **Combat:** Shoot bullets to defeat zombies. Bullets automatically target the nearest enemy and deal damage on collision.
+- **Enemies:** Zombies spawn at intervals around the player and chase you. If they touch the player, they deal damage. Zombies have health and can be destroyed by bullets.
+- **Health System:** The player has a health bar. Taking damage from zombies reduces health. If health reaches zero, the player dies.
+- **Timers:** The game tracks elapsed time and uses timers for enemy and bullet spawning.
+- **Arena:** The game uses a tile-based arena with obstacles and open space for movement and combat.
 
-<p align="right">(<a href="#readme-top">top</a>)</p>
+### Controls
+- **Move Up:** W or Up Arrow
+- **Move Down:** S or Down Arrow
+- **Move Left:** A or Left Arrow
+- **Move Right:** D or Right Arrow
+
+### Features
+- Fast-paced zombie survival gameplay
+- Automatic bullet targeting
+- Health and damage system
+- Time tracking and progress bar
+- Built with Godot and GDScript
+
+### Getting Started
+Open the project in Godot and run the main scene (`game.tscn`). Use the controls to move and survive as long as possible against waves of zombies.
+
+---
 
 
 ### Built Using

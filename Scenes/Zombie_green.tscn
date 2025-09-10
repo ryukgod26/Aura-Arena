@@ -1,0 +1,415 @@
+[gd_scene load_steps=70 format=3 uid="uid://cvbejulhrocde"]
+
+[ext_resource type="Texture2D" uid="uid://c08iodv106qwl" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Attack1.png" id="1_mrlm6"]
+[ext_resource type="Script" uid="uid://byhe3fheu56m5" path="res://Scripts/zombie_green.gd" id="1_usdjq"]
+[ext_resource type="Texture2D" uid="uid://ccg02uda0wday" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Attack2.png" id="2_usdjq"]
+[ext_resource type="Texture2D" uid="uid://i8lbc188x5b6" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Attack3.png" id="3_gykhc"]
+[ext_resource type="Texture2D" uid="uid://dacboke7eueyh" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Attack4.png" id="4_jam0p"]
+[ext_resource type="Texture2D" uid="uid://dioj1cg6uoofi" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Attack5.png" id="5_nxpwi"]
+[ext_resource type="Texture2D" uid="uid://c871h80elysdp" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Attack6.png" id="6_pkwp1"]
+[ext_resource type="Texture2D" uid="uid://cestiu6xc14tq" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead1.png" id="7_n21vd"]
+[ext_resource type="Texture2D" uid="uid://daaoygnkjhe1o" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead2.png" id="8_c24uv"]
+[ext_resource type="Texture2D" uid="uid://dhiy7mevj6x3c" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead3.png" id="9_2ghky"]
+[ext_resource type="Texture2D" uid="uid://vk6ocq65barn" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead4.png" id="10_smus2"]
+[ext_resource type="Texture2D" uid="uid://duiskrm5lugau" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead5.png" id="11_q4ims"]
+[ext_resource type="Texture2D" uid="uid://dxl5olh33ehwv" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead6.png" id="12_scbji"]
+[ext_resource type="Texture2D" uid="uid://7evmwqag02of" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead7.png" id="13_l2i5c"]
+[ext_resource type="Texture2D" uid="uid://cepr5vevrpeg" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Dead8.png" id="14_wfe4i"]
+[ext_resource type="Texture2D" uid="uid://bfqdq486js336" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Hurt1.png" id="15_ov1ax"]
+[ext_resource type="Texture2D" uid="uid://bhf7b0rlxcr3a" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Hurt2.png" id="16_56u6o"]
+[ext_resource type="Texture2D" uid="uid://dylo2r20wvb4s" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Hurt3.png" id="17_dgm6o"]
+[ext_resource type="Texture2D" uid="uid://d044g56ljopxw" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Hurt4.png" id="18_4lwy4"]
+[ext_resource type="Texture2D" uid="uid://dvk1o4an2rkv3" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Hurt5.png" id="19_5dru7"]
+[ext_resource type="Texture2D" uid="uid://cl1cf0tvx0w5e" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Idle1.png" id="20_q0b66"]
+[ext_resource type="Texture2D" uid="uid://c6414vsl6vtes" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Idle2.png" id="21_pbmkl"]
+[ext_resource type="Texture2D" uid="uid://oli70ngrpd6j" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Idle3.png" id="22_b04wp"]
+[ext_resource type="Texture2D" uid="uid://djalaqbo0hue8" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Idle4.png" id="23_4n4ok"]
+[ext_resource type="Texture2D" uid="uid://bvr4okphsrqww" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run3.png" id="26_ewwsw"]
+[ext_resource type="Texture2D" uid="uid://rxqssvdq1gkk" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run4.png" id="27_xbgwf"]
+[ext_resource type="Texture2D" uid="uid://b1ynemy348dye" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run5.png" id="28_42fc4"]
+[ext_resource type="Texture2D" uid="uid://6kcr2utmtost" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run6.png" id="29_1vqr8"]
+[ext_resource type="Texture2D" uid="uid://wj218xnm5noj" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run7.png" id="30_013i5"]
+[ext_resource type="Texture2D" uid="uid://t3w75tghcj07" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run8.png" id="31_fudwl"]
+[ext_resource type="Texture2D" uid="uid://d4htehi0bg0e4" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run9.png" id="32_7yc2d"]
+[ext_resource type="Texture2D" uid="uid://dgm8fatkwg2j3" path="res://assets/Free-Zombie-Character-Sprite/Free-Zombie-Character-Sprite/Zombie1/animation/Run10.png" id="33_hnyu3"]
+[ext_resource type="AudioStream" uid="uid://bge30dfqgk181" path="res://assets/sounds/zombie_die.wav" id="34_mrlm6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u7yfo"]
+radius = 90.0
+height = 422.222
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gngw"]
+atlas = ExtResource("1_mrlm6")
+region = Rect2(0, 0, 245, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkmpl"]
+atlas = ExtResource("2_usdjq")
+region = Rect2(0, 0, 243, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkxsy"]
+atlas = ExtResource("3_gykhc")
+region = Rect2(0, 0, 217, 362)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t1nd"]
+atlas = ExtResource("4_jam0p")
+region = Rect2(0, 0, 216, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp7qb"]
+atlas = ExtResource("5_nxpwi")
+region = Rect2(0, 0, 227, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6aiar"]
+atlas = ExtResource("6_pkwp1")
+region = Rect2(0, 0, 187, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dffi"]
+atlas = ExtResource("7_n21vd")
+region = Rect2(0, 0, 188, 364)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5nm5"]
+atlas = ExtResource("8_c24uv")
+region = Rect2(0, 0, 239, 357)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ndwj"]
+atlas = ExtResource("9_2ghky")
+region = Rect2(0, 0, 312, 332)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wodck"]
+atlas = ExtResource("10_smus2")
+region = Rect2(0, 0, 380, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po7le"]
+atlas = ExtResource("11_q4ims")
+region = Rect2(0, 0, 374, 237)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnnsx"]
+atlas = ExtResource("12_scbji")
+region = Rect2(0, 0, 402, 145)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18nes"]
+atlas = ExtResource("13_l2i5c")
+region = Rect2(0, 0, 449, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t6u3"]
+atlas = ExtResource("14_wfe4i")
+region = Rect2(0, 0, 448, 169)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hp62"]
+atlas = ExtResource("15_ov1ax")
+region = Rect2(0, 0, 181, 379)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0y3p"]
+atlas = ExtResource("16_56u6o")
+region = Rect2(0, 0, 229, 374)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cqq7"]
+atlas = ExtResource("17_dgm6o")
+region = Rect2(0, 0, 288, 325)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo1pn"]
+atlas = ExtResource("18_4lwy4")
+region = Rect2(0, 0, 237, 331)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktbwf"]
+atlas = ExtResource("19_5dru7")
+region = Rect2(0, 0, 188, 370)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xuua"]
+atlas = ExtResource("20_q0b66")
+region = Rect2(0, 0, 222, 372)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8yy7"]
+atlas = ExtResource("21_pbmkl")
+region = Rect2(0, 0, 226, 373)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1dja"]
+atlas = ExtResource("22_b04wp")
+region = Rect2(0, 0, 232, 372)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qoco"]
+atlas = ExtResource("23_4n4ok")
+region = Rect2(0, 0, 233, 371)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epm5y"]
+atlas = ExtResource("26_ewwsw")
+region = Rect2(0, 0, 220, 369)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxtii"]
+atlas = ExtResource("27_xbgwf")
+region = Rect2(0, 0, 239, 369)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgwxl"]
+atlas = ExtResource("28_42fc4")
+region = Rect2(0, 0, 227, 370)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cafer"]
+atlas = ExtResource("29_1vqr8")
+region = Rect2(0, 0, 296, 380)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uj8rk"]
+atlas = ExtResource("30_013i5")
+region = Rect2(0, 0, 333, 374)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ui3"]
+atlas = ExtResource("31_fudwl")
+region = Rect2(0, 0, 294, 343)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o10o"]
+atlas = ExtResource("32_7yc2d")
+region = Rect2(0, 0, 246, 379)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5w5k0"]
+atlas = ExtResource("33_hnyu3")
+region = Rect2(0, 0, 274, 363)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ne65n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gngw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkmpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkxsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t1nd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xp7qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6aiar")
+}],
+"loop": true,
+"name": &"Attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dffi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5nm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ndwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wodck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po7le")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnnsx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18nes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t6u3")
+}],
+"loop": true,
+"name": &"Death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hp62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0y3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cqq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo1pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktbwf")
+}],
+"loop": true,
+"name": &"Hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xuua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8yy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1dja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qoco")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epm5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxtii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgwxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cafer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uj8rk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ui3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o10o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5w5k0")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="Animation_gykhc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_usdjq"]
+resource_name = "death"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.46667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jam0p"]
+_data = {
+&"RESET": SubResource("Animation_gykhc"),
+&"death": SubResource("Animation_usdjq")
+}
+
+[node name="Zombie_green" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_usdjq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4.76837e-07)
+scale = Vector2(0.1, 0.0947368)
+shape = SubResource("CapsuleShape2D_u7yfo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, -1)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_ne65n")
+animation = &"Run"
+autoplay = "Idle"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-1, 1)
+stream = ExtResource("34_mrlm6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_jam0p")
+}
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

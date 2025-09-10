@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://m7ft5ol02clq"]
+
+[ext_resource type="Script" uid="uid://byhe3fheu56m5" path="res://Scripts/zombie_green.gd" id="1_8h7h8"]
+[ext_resource type="PackedScene" uid="uid://cvbejulhrocde" path="res://Scenes/Zombie_green.tscn" id="2_cdqhx"]
+
+[node name="Enemy_Spawner" type="Node2D"]
+script = ExtResource("1_8h7h8")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Zombie_green" parent="." instance=ExtResource("2_cdqhx")]

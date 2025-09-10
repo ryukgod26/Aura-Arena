@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://beh23loqewr38"]
+
+[ext_resource type="Script" uid="uid://ry1jsf6mwxxj" path="res://Scripts/aura.gd" id="1_xmgal"]
+[ext_resource type="Texture2D" uid="uid://bquhii88j0dsp" path="res://assets/aura/make the Background .png" id="2_xmgal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmgal"]
+radius = 38.6005
+
+[node name="Aura" type="Area2D"]
+script = ExtResource("1_xmgal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xmgal")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_xmgal")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

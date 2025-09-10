@@ -3,8 +3,15 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+@onready var damage_cooldown: Timer = $InvincibleTimer
+var can_take_damage: bool = true
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 var last_direction = Vector2.RIGHT
+var health = 100
+
+signal player_died()
+signal update_health(HEALTH:int)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -18,7 +25,6 @@ func _physics_process(delta: float) -> void:
 		Input.get_axis("move_left", "move_right"),
 		Input.get_axis("move_up", "move_down")
 	).normalized()
-
 	velocity = direction * SPEED
 
 	# Update animation based on movement
@@ -68,3 +74,31 @@ func _physics_process(delta: float) -> void:
 		
 
 	move_and_slide()
+
+func take_damage(damage:int):
+	if not can_take_damage:
+		return
+
+	health -= damage
+	print("Player has " + str(health) + " HP.")
+	update_health.emit(health)
+
+	if health <= 0:
+		health = 0
+		print("Player Died")
+		player_died.emit()
+		
+
+	can_take_damage = false
+	damage_cooldown.start()
+
+
+		
+
+func _on_zombie_green_player_damaged(amount: int) -> void:
+	take_damage(amount)
+	
+
+
+func _on_invincible_timer_timeout() -> void:
+	can_take_damage =  true
