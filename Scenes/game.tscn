@@ -353,6 +353,29 @@ offset_bottom = -243.0
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(17, -7)
 
+[node name="Panel" type="Panel" parent="Player/Camera2D"]
+visible = false
+offset_left = -205.0
+offset_top = -84.0
+offset_right = 572.0
+offset_bottom = 305.0
+
+[node name="You Died" type="Label" parent="Player/Camera2D/Panel"]
+layout_mode = 0
+offset_right = 196.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "You Died"
+
+[node name="Button" type="Button" parent="Player/Camera2D/Panel"]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 220.0
+offset_right = 616.0
+offset_bottom = 358.0
+text = "Restart"
+
 [node name="Control" type="Control" parent="Player"]
 layout_mode = 3
 anchors_preset = 0
@@ -371,29 +394,6 @@ value = 100.0
 
 [node name="Aura" parent="Player" instance=ExtResource("5_wowpa")]
 
-[node name="Panel" type="Panel" parent="Player"]
-visible = false
-offset_left = -188.0
-offset_top = -91.0
-offset_right = 95.0
-offset_bottom = 138.0
-
-[node name="You Died" type="Label" parent="Player/Panel"]
-layout_mode = 0
-offset_right = 196.0
-offset_bottom = 69.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 50
-text = "You Died"
-
-[node name="Button" type="Button" parent="Player/Panel"]
-layout_mode = 0
-offset_left = 57.0
-offset_top = 134.0
-offset_right = 204.0
-offset_bottom = 196.0
-text = "Restart"
-
 [node name="Zombie_green" parent="." groups=["enemy"] instance=ExtResource("3_wrm1d")]
 position = Vector2(292, 142)
 
@@ -401,5 +401,5 @@ position = Vector2(292, 142)
 [connection signal="timeout" from="game_manager/Bullet_Timer" to="game_manager" method="_on_bullet_timer_timeout"]
 [connection signal="player_died" from="Player" to="game_manager" method="_on_player_player_died"]
 [connection signal="update_health" from="Player" to="game_manager" method="_on_player_update_health"]
-[connection signal="pressed" from="Player/Panel/Button" to="game_manager" method="_on_button_pressed"]
+[connection signal="pressed" from="Player/Camera2D/Panel/Button" to="game_manager" method="_on_button_pressed"]
 [connection signal="player_damaged" from="Zombie_green" to="Player" method="_on_zombie_green_player_damaged"]

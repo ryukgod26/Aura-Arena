@@ -2,12 +2,15 @@ extends Node
 
 @onready var progress_bar: ProgressBar = $"../Player/Control/ProgressBar"
 @onready var player: CharacterBody2D = $"../Player"
+@onready var bullet_timer: Timer = $Bullet_Timer
 
 @export var enemy_scene: PackedScene
 @export var spawn_radius: float = 800.0 
 @export var spawn_interval: float = 2.0
-@onready var panel: Panel = $"../Player/Panel"
-@onready var you_died: Label = $"../Player/Panel/You Died"
+@onready var panel: Panel = $"../Player/Camera2D/Panel"
+
+@onready var you_died: Label = $"../Player/Camera2D/Panel/You Died"
+
 
 @onready var spawn_timer: Timer = $Timer
 
@@ -44,8 +47,10 @@ func _on_timer_timeout() -> void:
 	var spawn_position = player.global_position + spawn_offset
 
 	var enemy = enemy_scene.instantiate()
+	enemy.connect("player_damaged", Callable(player, "_on_zombie_green_player_damaged"))
 	enemy.add_to_group('enemy')
 	enemy.global_position = spawn_position
+	
 	get_tree().current_scene.add_child(enemy)
 	
 
@@ -59,8 +64,10 @@ func _on_bullet_timer_timeout() -> void:
 
 func _on_player_player_died() -> void:
 	is_running = false
-	you_died.text = "You Died. You Survived " + str(time_elapsed) + " Seconds."
+	you_died.text =  "You Died. You Survived %.2f Seconds." % time_elapsed
 	panel.visible = true
+	bullet_timer.stop()
+	
 
 
 func _on_button_pressed() -> void:

@@ -4,8 +4,11 @@ extends Area2D
 var target = null
 @export var damage = 3
 @onready var bullet_timer:Timer = $"../game_manager/Bullet_Timer"
+var has_hit:bool = false
 
 func _process(delta: float) -> void:
+	if has_hit:
+		return
 	if target and is_instance_valid(target):
 		look_at(target.global_position)
 		position += transform.x * speed * delta
@@ -31,4 +34,5 @@ func _on_body_entered(body):
 	print('Body Entered Called')
 	if body.is_in_group("enemy"):
 		body.take_damage(damage)
+		has_hit = true
 		queue_free()

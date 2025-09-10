@@ -17,6 +17,8 @@ signal player_damaged(amount:int)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	collision_mask = 0b10
+	
 	pass # Replace with function body.
 
 
@@ -47,18 +49,19 @@ func take_damage(amount:int):
 
 func _on_timer_timeout() -> void:
 	if player_inside:
+		
+		player_damaged.emit(DAMAGE)
 		print("Player takes damage")
-		emit_signal("player_entered")
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):
-		print('Player has collideed with enemy')
 		player_inside=true
 		damage_timer.start()
 		animated_sprite.play("Attack")
 		attacking = true
 		emit_signal('player_damaged',DAMAGE)
+		
 	
 
 

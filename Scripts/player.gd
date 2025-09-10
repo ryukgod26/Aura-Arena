@@ -5,15 +5,18 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 @onready var damage_cooldown: Timer = $InvincibleTimer
 var can_take_damage: bool = true
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 var last_direction = Vector2.RIGHT
 var health = 100
-
+var died:bool = false
 signal player_died()
 signal update_health(HEALTH:int)
 
 func _physics_process(delta: float) -> void:
+	if died:
+		return
 	# Add the gravity.
 	#if not is_on_floor():
 		#velocity += get_gravity() * delta
@@ -76,6 +79,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage:int):
+	print("damage function called")
 	if not can_take_damage:
 		return
 
@@ -87,9 +91,11 @@ func take_damage(damage:int):
 		health = 0
 		print("Player Died")
 		player_died.emit()
+		animation_player.play("death")
+		died = true
 		
 
-	can_take_damage = false
+	can_take_damage = true
 	damage_cooldown.start()
 
 
