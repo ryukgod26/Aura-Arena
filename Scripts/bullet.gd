@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var speed:float = 400.0
+@export var speed:float = 1800.0
 var target = null
 @export var damage = 3
 @onready var bullet_timer:Timer = $"../game_manager/Bullet_Timer"
@@ -31,7 +31,6 @@ func get_nearest_enemy():
 
 	
 func _on_body_entered(body):
-	print('Body Entered Called')
 	if body.is_in_group("enemy"):
 		body.take_damage(damage)
 		has_hit = true

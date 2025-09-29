@@ -52,16 +52,30 @@
 
 <!-- ABOUT -->
 
-## About Aura Arena
 
-Aura Arena is a top-down 2D action game built with the Godot Engine. You play as a character fighting off waves of zombies in an arena. The game features:
+## Aura Arena - Game Overview
 
-- **Player Movement:** Move your character using the arrow keys or WASD. The player can move in four directions and has animated sprites for running and idle states.
-- **Combat:** Shoot bullets to defeat zombies. Bullets automatically target the nearest enemy and deal damage on collision.
-- **Enemies:** Zombies spawn at intervals around the player and chase you. If they touch the player, they deal damage. Zombies have health and can be destroyed by bullets.
-- **Health System:** The player has a health bar. Taking damage from zombies reduces health. If health reaches zero, the player dies.
-- **Timers:** The game tracks elapsed time and uses timers for enemy and bullet spawning.
-- **Arena:** The game uses a tile-based arena with obstacles and open space for movement and combat.
+Aura Arena is a top-down 2D zombie survival game built with the Godot Engine. The player must survive as long as possible against waves of zombies and powerful bosses in a dynamic arena.
+
+### Gameplay
+- **Player Movement:** Control the player using WASD or arrow keys. The player can move in all directions and has smooth running/idle animations.
+- **Combat:** The player automatically fires bullets that target the nearest enemy. Bullets deal damage and disappear on impact.
+- **Enemies:**
+    - **Zombie Green:** Regular zombies that chase the player and deal damage on contact.
+    - **Zombie Queen:** Boss enemy with higher health and damage, spawns at intervals.
+- **Health System:**
+    - The player starts with 100 health. Taking damage from enemies reduces health. If health reaches zero, the player dies and the game ends.
+    - Health boxes spawn periodically and restore health when picked up.
+- **Power-ups:**
+    - **Aura:** Damages enemies that enter its area.
+    - **Health Box:** Restores player health when collected.
+- **Arena:**
+    - Tile-based map with obstacles and open areas for movement and combat.
+    - Enemies spawn around the player at random angles and distances.
+- **Timers:**
+    - Multiple timers control enemy spawning, bullet firing, boss appearance, and health box drops.
+- **Main Menu:**
+    - Start, Options, and Exit buttons with custom fonts and backgrounds.
 
 ### Controls
 - **Move Up:** W or Up Arrow
@@ -71,13 +85,43 @@ Aura Arena is a top-down 2D action game built with the Godot Engine. You play as
 
 ### Features
 - Fast-paced zombie survival gameplay
-- Automatic bullet targeting
-- Health and damage system
-- Time tracking and progress bar
+- Multiple enemy types and boss fights
+- Automatic bullet targeting and firing
+- Health and damage system with pickups
+- Power-ups (Aura, Health Box)
+- Progress bar and stopwatch for survival time
+- Main menu with options
 - Built with Godot and GDScript
 
+### Technical Details
+- **Scenes:**
+    - `game.tscn`: Main gameplay scene
+    - `main_menu.tscn`: Main menu interface
+    - `enemy_spawner.tscn`: Handles enemy spawning logic
+    - `health_box.tscn`: Health pickup item
+    - `damage_zone.tscn`: Areas that deal damage to the player
+    - `aura.tscn`: Power-up area that damages enemies
+- **Scripts:**
+    - `game_manager.gd`: Manages game state, timers, spawning, and UI
+    - `player.gd`: Handles player movement, health, and animations
+    - `zombie_green.gd`: Regular zombie enemy logic
+    - `zombie_queen.gd`: Boss enemy logic
+    - `bullet.gd`: Bullet targeting and damage
+    - `health_box.gd`: Health pickup logic
+    - `damage_zone.gd`: Damage area logic
+    - `aura.gd`: Aura power-up logic
+
+### Assets
+- Pixel art sprites for player, zombies, and bosses
+- Custom tilemaps and backgrounds
+- Sound effects for enemy death and pickups
+- Fonts and UI elements for menus and HUD
+
 ### Getting Started
-Open the project in Godot and run the main scene (`game.tscn`). Use the controls to move and survive as long as possible against waves of zombies.
+1. Open the project in Godot.
+2. Run the main scene (`game.tscn`).
+3. Use the controls to move, avoid zombies, collect health boxes, and survive as long as possible.
+4. Track your survival time and try to beat your best score!
 
 ---
 

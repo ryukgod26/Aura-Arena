@@ -108,3 +108,11 @@ func _on_zombie_green_player_damaged(amount: int) -> void:
 
 func _on_invincible_timer_timeout() -> void:
 	can_take_damage =  true
+
+
+func _on_health_box_health_box_picked(amount: int) -> void:
+	health += amount
+	print(health)
+	if(health > 100):
+		health = 100
+	update_health.emit(health)

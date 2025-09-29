@@ -271,6 +271,11 @@ region = Rect2(672, 0, 96, 80)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tlew5"]
 animations = [{
+"frames": [],
+"loop": true,
+"name": &"Damaged",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lslt6")
@@ -587,8 +592,9 @@ script = ExtResource("1_megsn")
 shape = SubResource("CapsuleShape2D_arntx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
 sprite_frames = SubResource("SpriteFrames_tlew5")
-animation = &"Idle_left"
+animation = &"Idle_down"
 autoplay = "Idle_down"
 
 [node name="InvincibleTimer" type="Timer" parent="."]
